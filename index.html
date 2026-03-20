@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Money Vision Board</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --gold-dim: rgba(201,168,76,0.15);
+      --cream: #faf7f2;
+      --dark: #0e0c0a;
+      --charcoal: #1a1714;
+      --charcoal2: #201c18;
+      --text-light: #f5f0e8;
+      --text-muted: #b0a898;
+      --teal: #4ecdc4;
+      --teal-dim: rgba(78,205,196,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text-light); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+
+    /* ─── HERO ─────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; padding: 2rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        linear-gradient(160deg, #0e0c0a 0%, #1a1410 50%, #0e0c0a 100%);
+      z-index: 0;
+    }
+    .particles { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    .particle {
+      position: absolute; border-radius: 50%; background: var(--gold); opacity: 0;
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.6rem;
+      opacity: 0; animation: fade-in-up 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 7rem); font-weight: 300;
+      line-height: 1.05; color: var(--text-light);
+      opacity: 0; animation: fade-in-up 1s 0.6s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto; opacity: 0; animation: fade-in 1s 1s forwards;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 300; font-style: italic;
+      color: var(--text-muted); max-width: 640px; margin: 0 auto 2.5rem;
+      line-height: 1.7; opacity: 0; animation: fade-in-up 1s 1.1s forwards;
+    }
+    .hero-scroll {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fade-in 1s 1.8s forwards; cursor: pointer; text-decoration: none;
+    }
+    .hero-scroll span { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.8); }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ─── INTENTION BANNER ──────────────────────────────── */
+    .intention-banner {
+      background: linear-gradient(135deg, #1a1410 0%, #231d14 50%, #1a1410 100%);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 4rem 2rem; text-align: center;
+    }
+    .intention-banner p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 300; font-style: italic;
+      color: var(--gold-light); max-width: 900px; margin: 0 auto; line-height: 1.8;
+    }
+    .intention-banner p strong { font-weight: 600; font-style: normal; color: var(--text-light); }
+
+    /* ─── SECTION COMMON ────────────────────────────────── */
+    .vision-section { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+    .vision-section:nth-child(even) .section-layout { flex-direction: row-reverse; }
+    .section-layout { display: flex; width: 100%; min-height: 100vh; }
+    .section-image { flex: 1; position: relative; overflow: hidden; min-height: 50vh; }
+    .section-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 8s ease; }
+    .vision-section:hover .section-image img { transform: scale(1.04); }
+    .section-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 60%, var(--charcoal) 100%);
+      pointer-events: none;
+    }
+    .vision-section:nth-child(even) .section-image::after {
+      background: linear-gradient(270deg, transparent 60%, var(--charcoal) 100%);
+    }
+    .section-content {
+      flex: 0 0 50%; display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 5rem 5rem 6rem; background: var(--charcoal); position: relative; z-index: 1;
+    }
+    .vision-section:nth-child(even) .section-content { padding: 5rem 6rem 5rem 5rem; }
+    .section-number {
+      font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300;
+      color: rgba(201,168,76,0.12); line-height: 1; margin-bottom: -1.5rem; display: block;
+    }
+    .section-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 300;
+      line-height: 1.15; color: var(--text-light); margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+    .section-divider { width: 50px; height: 1px; background: var(--gold); margin-bottom: 1.5rem; opacity: 0.6; }
+    .section-body {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300;
+      line-height: 1.85; color: var(--text-muted); margin-bottom: 2rem;
+    }
+    .section-affirmation {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic;
+      font-weight: 400; color: var(--gold-light); border-left: 2px solid var(--gold);
+      padding-left: 1.2rem; line-height: 1.7;
+    }
+
+    /* ─── COMPOUND HERO SECTION ─────────────────────────── */
+    .compound-hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .compound-hero-bg {
+      position: absolute; inset: 0;
+    }
+    .compound-hero-bg img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 12s ease;
+    }
+    .compound-hero:hover .compound-hero-bg img { transform: scale(1.05); }
+    .compound-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,12,10,0.97) 0%, rgba(14,12,10,0.6) 40%, rgba(14,12,10,0.2) 100%);
+    }
+    .compound-hero-content {
+      position: relative; z-index: 2; padding: 5rem 6rem; max-width: 800px;
+    }
+    .compound-hero-content .section-number { color: rgba(201,168,76,0.15); }
+
+    /* ─── COMPOUND FEATURES GRID ────────────────────────── */
+    .compound-features {
+      background: var(--charcoal2);
+      padding: 6rem 4rem;
+    }
+    .compound-features-header {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .compound-features-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; color: var(--text-light); margin-bottom: 0.8rem;
+    }
+    .compound-features-header h3 em { font-style: italic; color: var(--gold-light); }
+    .compound-features-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+
+    .feature-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.8s ease;
+      filter: brightness(0.55) saturate(0.8);
+    }
+
+    .feature-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.75) saturate(1);
+    }
+
+    .feature-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,12,10,0.92) 0%, rgba(14,12,10,0.2) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.8rem;
+      transition: background 0.4s;
+    }
+
+    .feature-item:hover .feature-overlay {
+      background: linear-gradient(to top, rgba(14,12,10,0.97) 0%, rgba(14,12,10,0.5) 60%, rgba(14,12,10,0.1) 100%);
+    }
+
+    .feature-icon {
+      font-size: 1.6rem; margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--text-light);
+      margin-bottom: 0.4rem; letter-spacing: 0.02em;
+    }
+
+    .feature-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem; font-style: italic; color: var(--text-muted);
+      line-height: 1.5;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s;
+      opacity: 0;
+    }
+
+    .feature-item:hover .feature-desc {
+      max-height: 80px; opacity: 1;
+    }
+
+    /* Solid color fallbacks for feature items without images */
+    .feature-bg-1 { background: linear-gradient(135deg, #1a2510, #0e1a08); }
+    .feature-bg-2 { background: linear-gradient(135deg, #0e1520, #081018); }
+    .feature-bg-3 { background: linear-gradient(135deg, #201510, #180e08); }
+    .feature-bg-4 { background: linear-gradient(135deg, #151520, #0e0e18); }
+    .feature-bg-5 { background: linear-gradient(135deg, #1a1510, #120e08); }
+    .feature-bg-6 { background: linear-gradient(135deg, #0e1a15, #081410); }
+    .feature-bg-7 { background: linear-gradient(135deg, #1a1020, #120818); }
+    .feature-bg-8 { background: linear-gradient(135deg, #201a10, #181208); }
+
+    .feature-item-text {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      transition: transform 0.5s ease;
+    }
+
+    .feature-item:hover .feature-item-text { transform: scale(1.03); }
+
+    .feature-item-text .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feature-item-text .feature-title { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .feature-item-text .feature-desc {
+      max-height: none; opacity: 0.7; font-size: 0.9rem;
+    }
+    .feature-item:hover .feature-item-text .feature-desc { opacity: 1; }
+
+    /* ─── COMPOUND BLUEPRINT ─────────────────────────────── */
+    .blueprint-section {
+      background: var(--dark);
+      padding: 7rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .blueprint-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    }
+    .blueprint-header {
+      position: relative; z-index: 1; margin-bottom: 4rem;
+    }
+    .blueprint-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; color: var(--text-light); margin-bottom: 1rem;
+    }
+    .blueprint-header h2 em { font-style: italic; color: var(--gold-light); }
+    .blueprint-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+
+    /* SVG Blueprint Diagram */
+    .blueprint-diagram {
+      position: relative; z-index: 1;
+      max-width: 700px; margin: 0 auto 3rem;
+    }
+    .blueprint-diagram svg {
+      width: 100%; height: auto;
+    }
+
+    .compound-affirmation {
+      position: relative; z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-style: italic; font-weight: 300;
+      color: var(--gold-light); max-width: 700px; margin: 0 auto;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 2rem 0; line-height: 1.8;
+    }
+
+    /* ─── REGENERATIVE LIVING SECTION ───────────────────── */
+    .regen-section {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #060e06 0%, #0a1408 50%, #060e06 100%);
+      padding: 7rem 4rem;
+    }
+    .regen-section::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 50%, rgba(80,160,80,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 70% 50%, rgba(60,120,60,0.05) 0%, transparent 70%);
+    }
+    .regen-inner {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .regen-header {
+      text-align: center; margin-bottom: 5rem;
+    }
+    .regen-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: #7db87d; margin-bottom: 1.2rem;
+    }
+    .regen-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; color: var(--text-light);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .regen-title em { font-style: italic; color: #a8d4a8; }
+    .regen-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, #7db87d, transparent);
+      margin: 1.5rem auto;
+    }
+    .regen-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 2vw, 1.3rem); font-style: italic;
+      color: var(--text-muted); max-width: 720px; margin: 0 auto; line-height: 1.8;
+    }
+    /* Principles row */
+    .regen-principles {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 2px; margin-bottom: 5rem;
+    }
+    .regen-principle {
+      position: relative; padding: 3rem 2rem;
+      border: 1px solid rgba(125,184,125,0.08);
+      background: rgba(125,184,125,0.02);
+      text-align: center;
+      transition: all 0.4s;
+      overflow: hidden;
+    }
+    .regen-principle::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(125,184,125,0.06) 0%, transparent 100%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .regen-principle:hover { border-color: rgba(125,184,125,0.25); background: rgba(125,184,125,0.05); }
+    .regen-principle:hover::before { opacity: 1; }
+    .regen-principle-glyph {
+      font-size: 2.5rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .regen-principle-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; color: var(--text-light);
+      margin-bottom: 0.6rem; letter-spacing: 0.02em;
+    }
+    .regen-principle-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem; font-style: italic; color: rgba(168,212,168,0.65);
+      line-height: 1.6;
+    }
+    /* Manifesto quote */
+    .regen-manifesto {
+      text-align: center; max-width: 900px; margin: 0 auto;
+      padding: 4rem 2rem;
+      border-top: 1px solid rgba(125,184,125,0.15);
+      border-bottom: 1px solid rgba(125,184,125,0.15);
+    }
+    .regen-manifesto-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 300; font-style: italic;
+      color: #c8e8c8; line-height: 1.7;
+    }
+    .regen-manifesto-text strong { font-weight: 600; color: #a8d4a8; font-style: normal; }
+
+    /* ─── QUOTE ──────────────────────────────────────────── */
+    .quote-section {
+      position: relative; padding: 8rem 2rem; text-align: center; overflow: hidden;
+    }
+    .quote-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%), var(--dark);
+      z-index: 0;
+    }
+    .quote-section blockquote {
+      position: relative; z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; font-style: italic;
+      color: var(--text-light); max-width: 900px; margin: 0 auto; line-height: 1.5;
+    }
+    .quote-section blockquote::before {
+      content: '\201C'; font-size: 8rem; color: rgba(201,168,76,0.2);
+      line-height: 0; vertical-align: -2.5rem; margin-right: 0.2rem;
+    }
+    .quote-author {
+      position: relative; z-index: 1;
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-top: 2rem;
+    }
+
+    /* ─── SPA SANCTUARY HERO ─────────────────────────────── */
+    .spa-hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spa-hero-bg { position: absolute; inset: 0; }
+    .spa-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 12s ease; }
+    .spa-hero:hover .spa-hero-bg img { transform: scale(1.04); }
+    .spa-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(14,12,10,0.88) 0%, rgba(14,12,10,0.55) 50%, rgba(14,12,10,0.75) 100%);
+    }
+    .spa-hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 4rem 2rem; max-width: 900px;
+    }
+    .spa-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 1.5rem;
+    }
+    .spa-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 300; line-height: 1.1;
+      color: var(--text-light); margin-bottom: 1.5rem;
+    }
+    .spa-title em { font-style: italic; color: #a8e6e2; }
+    .spa-divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      margin: 0 auto 1.5rem;
+    }
+    .spa-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 300; font-style: italic;
+      color: rgba(200,240,238,0.7); max-width: 640px; margin: 0 auto; line-height: 1.8;
+    }
+
+    /* ─── SPA MODALITIES ─────────────────────────────────── */
+    .spa-modalities {
+      background: linear-gradient(180deg, #0a1212 0%, #0e1515 50%, #0a1212 100%);
+      padding: 6rem 4rem;
+    }
+    .spa-modalities-header {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .spa-modalities-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; color: var(--text-light); margin-bottom: 0.8rem;
+    }
+    .spa-modalities-header h2 em { font-style: italic; color: #a8e6e2; }
+    .spa-modalities-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+
+    .modalities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .modality-item {
+      position: relative; padding: 3rem 2.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(78,205,196,0.08);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .modality-item::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+
+    .modality-item:hover {
+      background: rgba(78,205,196,0.05);
+      border-color: rgba(78,205,196,0.25);
+    }
+
+    .modality-item:hover::before { opacity: 1; }
+
+    .modality-icon {
+      font-size: 2.2rem; margin-bottom: 1rem; display: block;
+    }
+
+    .modality-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--text-light);
+      margin-bottom: 0.6rem; letter-spacing: 0.02em;
+    }
+
+    .modality-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; color: var(--text-muted); line-height: 1.7;
+    }
+
+    .modality-benefit {
+      margin-top: 1rem;
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); opacity: 0.8;
+    }
+
+    /* ─── SPA AMBIANCE ───────────────────────────────────── */
+    .spa-ambiance {
+      position: relative; padding: 7rem 4rem; overflow: hidden;
+      background: linear-gradient(180deg, #0a1212 0%, var(--dark) 100%);
+    }
+    .spa-ambiance::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(78,205,196,0.08) 0%, transparent 70%);
+    }
+    .ambiance-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      max-width: 1200px; margin: 0 auto; align-items: center;
+    }
+    .ambiance-text {}
+    .ambiance-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.5rem;
+    }
+    .ambiance-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--text-light);
+      line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .ambiance-title em { font-style: italic; color: #a8e6e2; }
+    .ambiance-divider { width: 50px; height: 1px; background: var(--teal); margin-bottom: 1.5rem; opacity: 0.6; }
+    .ambiance-body {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 300;
+      line-height: 1.9; color: var(--text-muted); margin-bottom: 2rem;
+    }
+    .ambiance-quote {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic;
+      color: #a8e6e2; border-left: 2px solid var(--teal); padding-left: 1.2rem; line-height: 1.7;
+    }
+    .ambiance-elements {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .ambiance-element {
+      padding: 1.5rem;
+      border: 1px solid rgba(78,205,196,0.12);
+      background: rgba(78,205,196,0.03);
+      transition: all 0.3s;
+    }
+    .ambiance-element:hover {
+      border-color: rgba(78,205,196,0.3);
+      background: rgba(78,205,196,0.07);
+    }
+    .ambiance-element-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .ambiance-element-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.3rem;
+    }
+    .ambiance-element-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem; font-style: italic; color: var(--text-muted); line-height: 1.5;
+    }
+
+    /* ─── MOSAIC: WORD INTENTIONS ───────────────────────── */
+    .mosaic-section { padding: 6rem 4rem; background: var(--charcoal); }
+    .mosaic-header { text-align: center; margin-bottom: 4rem; }
+    .mosaic-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; color: var(--text-light); margin-bottom: 1rem;
+    }
+    .mosaic-header h2 em { font-style: italic; color: var(--gold-light); }
+    .mosaic-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+    .mosaic-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .mosaic-item { position: relative; aspect-ratio: 1; overflow: hidden; cursor: default; }
+    .mosaic-item::before {
+      content: ''; position: absolute; inset: 0;
+      border: 1px solid rgba(201,168,76,0.2); z-index: 2; pointer-events: none; transition: border-color 0.4s;
+    }
+    .mosaic-item:hover::before { border-color: rgba(201,168,76,0.7); }
+    .mosaic-item-bg {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic;
+      text-align: center; padding: 1.5rem; transition: transform 0.6s ease; line-height: 1.6;
+    }
+    .mosaic-item:hover .mosaic-item-bg { transform: scale(1.05); }
+
+    /* ─── CLOSING MANIFESTO ─────────────────────────────── */
+    .manifesto {
+      position: relative; padding: 10rem 2rem; text-align: center; overflow: hidden;
+    }
+    .manifesto::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(201,168,76,0.15) 0%, transparent 65%),
+        linear-gradient(180deg, var(--dark) 0%, #120f0a 50%, var(--dark) 100%);
+    }
+    .manifesto-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .manifesto-eyebrow { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
+    .manifesto-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; color: var(--text-light);
+      line-height: 1.1; margin-bottom: 2rem;
+    }
+    .manifesto-title em { font-style: italic; color: var(--gold-light); }
+    .manifesto-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+    }
+    .manifesto-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 300; font-style: italic;
+      color: var(--text-muted); line-height: 2; margin-bottom: 3rem;
+    }
+    .manifesto-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .manifesto-word {
+      font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+      padding: 0.5rem 1.2rem; border: 1px solid rgba(201,168,76,0.3); transition: all 0.3s;
+    }
+    .manifesto-word:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+    /* ─── HEALTH SECTION ──────────────────────────────────── */
+    .health-hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .health-hero-bg { position: absolute; inset: 0; }
+    .health-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 12s ease; }
+    .health-hero:hover .health-hero-bg img { transform: scale(1.04); }
+    .health-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,12,10,0.97) 0%, rgba(14,12,10,0.55) 45%, rgba(14,12,10,0.15) 100%);
+    }
+    .health-hero-content {
+      position: relative; z-index: 2; padding: 5rem 6rem; max-width: 780px;
+    }
+    .health-hero-content .section-number { color: rgba(120,180,120,0.15); }
+    .health-hero-content .section-tag { color: #7db87d; }
+    .health-hero-content .section-divider { background: #7db87d; }
+    .health-hero-content .section-affirmation { border-left-color: #7db87d; color: #a8d4a8; }
+
+    /* Health pillars strip */
+    .health-pillars {
+      background: linear-gradient(180deg, #0a100a 0%, #0e140e 100%);
+      padding: 0;
+    }
+    .pillars-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .pillar-item {
+      position: relative; overflow: hidden; aspect-ratio: 3/4;
+    }
+    .pillar-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.5) saturate(0.7);
+      transition: filter 0.6s ease, transform 0.8s ease;
+    }
+    .pillar-item:hover img {
+      filter: brightness(0.75) saturate(1);
+      transform: scale(1.06);
+    }
+    .pillar-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,16,10,0.95) 0%, rgba(10,16,10,0.2) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem 1.8rem;
+    }
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .pillar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600; color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+    .pillar-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem; font-style: italic; color: rgba(168,212,168,0.75);
+      line-height: 1.5; max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s; opacity: 0;
+    }
+    .pillar-item:hover .pillar-desc { max-height: 100px; opacity: 1; }
+
+    /* Health daily rhythm */
+    .health-rhythm {
+      background: linear-gradient(180deg, #0e140e 0%, #0a100a 100%);
+      padding: 6rem 4rem;
+    }
+    .rhythm-header { text-align: center; margin-bottom: 4rem; }
+    .rhythm-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; color: var(--text-light); margin-bottom: 0.8rem;
+    }
+    .rhythm-header h2 em { font-style: italic; color: #a8d4a8; }
+    .rhythm-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+    .rhythm-timeline {
+      max-width: 900px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .rhythm-item {
+      display: grid; grid-template-columns: 120px 2px 1fr;
+      gap: 0 2rem; align-items: stretch;
+    }
+    .rhythm-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 600; color: #7db87d;
+      text-align: right; padding: 1.5rem 0; letter-spacing: 0.05em;
+      display: flex; align-items: flex-start; justify-content: flex-end; padding-top: 1.8rem;
+    }
+    .rhythm-line-col {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .rhythm-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #7db87d; flex-shrink: 0; margin-top: 1.9rem;
+      box-shadow: 0 0 12px rgba(125,184,125,0.5);
+    }
+    .rhythm-connector {
+      flex: 1; width: 2px; background: rgba(125,184,125,0.2);
+    }
+    .rhythm-item:last-child .rhythm-connector { display: none; }
+    .rhythm-content {
+      padding: 1.5rem 0 2rem;
+    }
+    .rhythm-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.4rem;
+    }
+    .rhythm-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; color: var(--text-muted); line-height: 1.7;
+    }
+
+    /* ─── SOCIAL SECTION ──────────────────────────────────── */
+    .social-hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .social-hero-bg { position: absolute; inset: 0; }
+    .social-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 12s ease; }
+    .social-hero:hover .social-hero-bg img { transform: scale(1.04); }
+    .social-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(14,12,10,0.9) 0%, rgba(14,12,10,0.5) 50%, rgba(14,12,10,0.8) 100%);
+    }
+    .social-hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 4rem 2rem; max-width: 900px;
+    }
+    .social-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.4em;
+      text-transform: uppercase; color: #c8a8e8; margin-bottom: 1.5rem;
+    }
+    .social-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 300; line-height: 1.1;
+      color: var(--text-light); margin-bottom: 1.5rem;
+    }
+    .social-title em { font-style: italic; color: #d4b8f0; }
+    .social-divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, #c8a8e8, transparent);
+      margin: 0 auto 1.5rem;
+    }
+    .social-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 300; font-style: italic;
+      color: rgba(210,185,240,0.7); max-width: 680px; margin: 0 auto; line-height: 1.8;
+    }
+
+    /* Social experiences grid */
+    .social-experiences {
+      background: linear-gradient(180deg, #100a14 0%, #0e0c12 50%, #100a14 100%);
+      padding: 6rem 4rem;
+    }
+    .social-exp-header { text-align: center; margin-bottom: 4rem; }
+    .social-exp-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; color: var(--text-light); margin-bottom: 0.8rem;
+    }
+    .social-exp-header h2 em { font-style: italic; color: #d4b8f0; }
+    .social-exp-header p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 3px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .social-card {
+      position: relative; overflow: hidden;
+    }
+    .social-card.tall { grid-row: span 2; }
+    .social-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      min-height: 350px;
+      filter: brightness(0.55) saturate(0.8);
+      transition: filter 0.6s, transform 0.8s;
+    }
+    .social-card:hover img {
+      filter: brightness(0.75) saturate(1);
+      transform: scale(1.04);
+    }
+    .social-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(16,10,20,0.95) 0%, rgba(16,10,20,0.2) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2.5rem;
+    }
+    .social-card-tag {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: #c8a8e8; margin-bottom: 0.5rem;
+    }
+    .social-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.5rem;
+    }
+    .social-card-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; color: rgba(210,185,240,0.75);
+      line-height: 1.6; max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s; opacity: 0;
+    }
+    .social-card:hover .social-card-desc { max-height: 120px; opacity: 1; }
+
+    /* Mastery declaration */
+    .mastery-section {
+      position: relative; padding: 7rem 4rem; overflow: hidden;
+      background: linear-gradient(180deg, #0e0c12 0%, var(--dark) 100%);
+    }
+    .mastery-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(200,168,232,0.08) 0%, transparent 70%);
+    }
+    .mastery-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      max-width: 1200px; margin: 0 auto; align-items: center;
+    }
+    .mastery-text .ambiance-eyebrow { color: #c8a8e8; }
+    .mastery-text .ambiance-title em { color: #d4b8f0; }
+    .mastery-text .ambiance-divider { background: #c8a8e8; }
+    .mastery-text .ambiance-quote { color: #d4b8f0; border-left-color: #c8a8e8; }
+    .mastery-pillars {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .mastery-pillar {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.5rem;
+      border: 1px solid rgba(200,168,232,0.1);
+      background: rgba(200,168,232,0.03);
+      transition: all 0.3s;
+    }
+    .mastery-pillar:hover {
+      border-color: rgba(200,168,232,0.3);
+      background: rgba(200,168,232,0.07);
+    }
+    .mastery-pillar-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .mastery-pillar-text {}
+    .mastery-pillar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.3rem;
+    }
+    .mastery-pillar-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem; font-style: italic; color: var(--text-muted); line-height: 1.6;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: #080604; border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem; text-align: center;
+    }
+    footer p { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(201,168,76,0.3); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-delay-4 { transition-delay: 0.6s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .modalities-grid { grid-template-columns: repeat(2, 1fr); }
+      .ambiance-content { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 900px) {
+      .section-layout { flex-direction: column !important; }
+      .vision-section:nth-child(even) .section-layout { flex-direction: column !important; }
+      .section-image { min-height: 55vw; flex: none; }
+      .section-image::after { background: linear-gradient(180deg, transparent 60%, var(--charcoal) 100%) !important; }
+      .section-content { flex: none; padding: 3rem 2rem !important; }
+      .mosaic-grid { grid-template-columns: repeat(3, 1fr); }
+      .pillars-row { grid-template-columns: repeat(2, 1fr); }
+      .regen-principles { grid-template-columns: repeat(3, 1fr); }
+      .social-grid { grid-template-columns: 1fr; }
+      .social-card.tall { grid-row: span 1; }
+      .mastery-content { grid-template-columns: 1fr; gap: 3rem; }
+      .rhythm-item { grid-template-columns: 80px 2px 1fr; }
+      .compound-hero-content { padding: 3rem 2rem; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .modalities-grid { grid-template-columns: 1fr; }
+      .spa-modalities { padding: 4rem 2rem; }
+      .compound-features { padding: 4rem 2rem; }
+      .spa-ambiance { padding: 4rem 2rem; }
+      .ambiance-elements { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .mosaic-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-row { grid-template-columns: 1fr; }
+      .regen-principles { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A Living Declaration</p>
+      <h1 class="hero-title">Money as a<br><em>Force for Good</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">
+        A vision board for the life I am building — one of impact, abundance, generosity, adventure, and inspired purpose.
+      </p>
+      <a class="hero-scroll" href="#intention">
+        <span>Explore</span>
+        <div class="scroll-line"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── INTENTION BANNER ──────────────────────────────── -->
+  <section class="intention-banner" id="intention">
+    <p>
+      Money is not an end — it is a <strong>vessel</strong>. It flows through me to create impact, to build sanctuary, to lift those in need, to explore the beauty of this world, and to <strong>ignite the dreams of those who inspire me</strong>.
+    </p>
+  </section>
+
+  <!-- ─── SECTION 1: GLOBAL IMPACT ─────────────────────── -->
+  <section class="vision-section" id="impact">
+    <div class="section-layout">
+      <div class="section-image">
+        <img src="images/impact.png" alt="Global impact and awakening humanity" loading="lazy" />
+      </div>
+      <div class="section-content">
+        <span class="section-number reveal">01</span>
+        <p class="section-tag reveal reveal-delay-1">The Highest Purpose</p>
+        <h2 class="section-title reveal reveal-delay-1">Creating <em>Impact</em><br>in the World</h2>
+        <div class="section-divider reveal reveal-delay-2"></div>
+        <p class="section-body reveal reveal-delay-2">
+          Money is here to amplify my ability to touch lives, to support the growth and awakening of humanity wherever I hold influence. Every resource I steward becomes a ripple — expanding consciousness, elevating communities, and accelerating the world's evolution toward wholeness.
+        </p>
+        <p class="section-affirmation reveal reveal-delay-3">
+          "I am a conduit for abundance that awakens, heals, and transforms the world."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── COMPOUND HERO ─────────────────────────────────── -->
+  <section class="compound-hero" id="compound">
+    <div class="compound-hero-bg">
+      <img src="images/compound_aerial.jpg" alt="100-acre family compound aerial view" loading="lazy" />
+    </div>
+    <div class="compound-hero-overlay"></div>
+    <div class="compound-hero-content">
+      <span class="section-number reveal">02</spa      <p class="section-tag reveal reveal-delay-1">Roots · Earth · Sovereignty · Regeneration</p>
+      <h2 class="section-title reveal reveal-delay-1">Our 100-Acre<br><em>Living Compound</em></h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+      <p class="section-body reveal reveal-delay-2">
+        Ten homes arranged in sacred geometric alignment across 100 acres of living, breathing land. A regenerative world unto itself — where family, community, nature, and animals live in deep harmony. We are not separate from the earth here. We are <em>of</em> it. This land breathes with us, feeds us, heals us, and reminds us every single day what it means to be truly alive.
+      </p>
+      <p class="section-affirmation reveal reveal-delay-3">
+        "We live in one with the earth, with nature, with animals, and with each other — sovereign, regenerative, and fully alive."
+      </p>    </div>
+  </section>
+
+  <!-- ─── COMPOUND FEATURES GRID ────────────────────────── -->
+  <section class="compound-features">
+    <div class="compound-features-header">
+      <h3 class="reveal">Everything the <em>Compound Holds</em></h3>
+      <p class="reveal reveal-delay-1">A world designed for life at its fullest</p>
+    </div>
+    <div class="features-grid">
+
+      <!-- Feature 1: 10 Homes -->
+      <div class="feature-item">
+        <img src="images/compound_aerial.jpg" alt="10 homes" loading="lazy" />
+        <div class="feature-overlay">
+          <div class="feature-icon">🏠</div>
+          <div class="feature-title">10 Homes in Sacred Geometry</div>
+          <div class="feature-desc">Each residence uniquely designed, arranged in geometric alignment around the central heart of the compound.</div>
+        </div>
+      </div>
+
+      <!-- Feature 2: Farm & Animals -->
+      <div class="feature-item">
+        <img src="images/farm.png" alt="Farm and animals" loading="lazy" />
+        <div class="feature-overlay">
+          <div class="feature-icon">🐄</div>
+          <div class="feature-title">Full Farm & Animals</div>
+          <div class="feature-desc">Horses, cows, chickens, goats — a living, breathing farm producing food and joy for all who call this home.</div>
+        </div>
+      </div>
+
+      <!-- Feature 3: Fish Ponds -->
+      <div class="feature-item feature-bg-2">
+        <div class="feature-item-text">
+          <div class="feature-icon">🐟</div>
+          <div class="feature-title" style="color: #a8e6e2;">Fish Ponds & Aquaculture</div>
+          <div class="feature-desc" style="color: var(--text-muted);">Crystal-clear ponds stocked with fish, surrounded by reeds and lotus — peaceful, productive, and beautiful.</div>
+        </div>
+      </div>
+
+      <!-- Feature 4: Greenhouses -->
+      <div class="feature-item feature-bg-1">
+        <div class="feature-item-text">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-title" style="color: #a8e6a8;">Greenhouses & Gardens</div>
+          <div class="feature-desc" style="color: var(--text-muted);">Year-round growing in glass houses filled with herbs, vegetables, exotic plants, and medicinal gardens.</div>
+        </div>
+      </div>
+
+      <!-- Feature 5: Treehouse -->
+      <div class="feature-item">
+        <img src="images/treehouse.jpg" alt="Magical treehouse" loading="lazy" />
+        <div class="feature-overlay">
+          <div class="feature-icon">🌳</div>
+          <div class="feature-title">Magical Treehouses</div>
+          <div class="feature-desc">Fairy-lit treehouses connected by rope bridges and elevated walkways — an enchanted world above the forest floor.</div>
+        </div>
+      </div>
+
+      <!-- Feature 6: Bunker -->
+      <div class="feature-item">
+        <img src="images/bunker.jpg" alt="Safe house bunker" loading="lazy" />
+        <div class="feature-overlay">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-title">Bunkers & Safe Spaces</div>
+          <div class="feature-desc">Sophisticated underground sanctuaries — luxuriously appointed, fully stocked, and engineered for complete security.</div>
+        </div>
+      </div>
+
+      <!-- Feature 7: Trails -->
+      <div class="feature-item feature-bg-5">
+        <div class="feature-item-text">
+          <div class="feature-icon">🥾</div>
+          <div class="feature-title" style="color: #d4b896;">Adventure Trails</div>
+          <div class="feature-desc" style="color: var(--text-muted);">Miles of winding trails through forest, meadow, and creek — for hiking, biking, horseback riding, and quiet contemplation.</div>
+        </div>
+      </div>
+
+      <!-- Feature 8: Magic Experiences -->
+      <div class="feature-item feature-bg-7">
+        <div class="feature-item-text">
+          <div class="feature-icon">✨</div>
+          <div class="feature-title" style="color: #c8a8e8;">Magic & Wonder Spaces</div>
+          <div class="feature-desc" style="color: var(--text-muted);">Stargazing domes, fire circles, sound healing bowls, labyrinth gardens, and spaces designed purely for awe and wonder.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── COMPOUND BLUEPRINT ─────────────────────────────── -->
+  <section class="blueprint-section">
+    <div class="blueprint-header">
+      <h2 class="reveal">The <em>Sacred Layout</em></h2>
+      <p class="reveal reveal-delay-1">10 homes. 100 acres. One unified vision.</p>
+    </div>
+
+    <div class="blueprint-diagram reveal reveal-delay-1">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer circle -->
+        <circle cx="300" cy="300" r="270" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1" stroke-dasharray="4 6"/>
+        <!-- Middle circle -->
+        <circle cx="300" cy="300" r="180" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4 6"/>
+        <!-- Inner circle -->
+        <circle cx="300" cy="300" r="80" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+        <!-- Center glow -->
+        <circle cx="300" cy="300" r="50" fill="rgba(201,168,76,0.06)"/>
+        <circle cx="300" cy="300" r="30" fill="rgba(201,168,76,0.1)"/>
+        <!-- Center label -->
+        <text x="300" y="295" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" fill="rgba(201,168,76,0.9)" font-style="italic">Heart</text>
+        <text x="300" y="312" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" fill="rgba(201,168,76,0.9)" font-style="italic">of the Land</text>
+
+        <!-- 10 homes on outer ring at 36° intervals -->
+        <!-- Home 1: 0° (top) -->
+        <g transform="translate(300, 30)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 1</text>
+        </g>
+        <!-- Home 2: 36° -->
+        <g transform="translate(459, 95)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 2</text>
+        </g>
+        <!-- Home 3: 72° -->
+        <g transform="translate(557, 248)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 3</text>
+        </g>
+        <!-- Home 4: 108° -->
+        <g transform="translate(515, 430)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 4</text>
+        </g>
+        <!-- Home 5: 144° -->
+        <g transform="translate(370, 548)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 5</text>
+        </g>
+        <!-- Home 6: 180° (bottom) -->
+        <g transform="translate(230, 548)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 6</text>
+        </g>
+        <!-- Home 7: 216° -->
+        <g transform="translate(85, 430)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 7</text>
+        </g>
+        <!-- Home 8: 252° -->
+        <g transform="translate(43, 248)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 8</text>
+        </g>
+        <!-- Home 9: 288° -->
+        <g transform="translate(141, 95)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.7)" letter-spacing="1">HOME 9</text>
+        </g>
+        <!-- Home 10: 324° (between 9 and 1) — inner ring -->
+        <g transform="translate(300, 120)">
+          <rect x="-18" y="-14" width="36" height="28" rx="3" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.7)" stroke-width="1.5"/>
+          <polygon points="0,-22 -20,-8 20,-8" fill="rgba(201,168,76,0.4)" stroke="rgba(201,168,76,0.7)" stroke-width="1"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" fill="rgba(201,168,76,0.9)" letter-spacing="1">MAIN HOME</text>
+        </g>
+
+        <!-- Spoke lines from center to homes -->
+        <line x1="300" y1="250" x2="300" y2="58" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="453" y2="109" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="547" y2="252" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="507" y2="428" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="362" y2="536" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="238" y2="536" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="93" y2="428" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="53" y2="252" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="147" y2="109" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+        <line x1="300" y1="250" x2="300" y2="134" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+
+        <!-- Feature icons around middle ring -->
+        <!-- Farm -->
+        <text x="300" y="175" text-anchor="middle" font-size="16" fill="rgba(255,255,255,0.5)">🌾</text>
+        <text x="300" y="190" text-anchor="middle" font-family="Montserrat" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">FARM</text>
+        <!-- Spa -->
+        <text x="390" y="240" text-anchor="middle" font-size="16" fill="rgba(78,205,196,0.6)">🌿</text>
+        <text x="390" y="255" text-anchor="middle" font-family="Montserrat" font-size="7" fill="rgba(78,205,196,0.4)" letter-spacing="1">SPA</text>
+        <!-- Ponds -->
+        <text x="370" y="335" text-anchor="middle" font-size="16" fill="rgba(255,255,255,0.5)">🐟</text>
+        <text x="370" y="350" text-anchor="middle" font-family="Montserrat" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">PONDS</text>
+        <!-- Treehouse -->
+        <text x="210" y="335" text-anchor="middle" font-size="16" fill="rgba(255,255,255,0.5)">🌳</text>
+        <text x="210" y="350" text-anchor="middle" font-family="Montserrat" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">TREES</text>
+        <!-- Bunker -->
+        <text x="210" y="240" text-anchor="middle" font-size="16" fill="rgba(255,255,255,0.5)">🛡️</text>
+        <text x="210" y="255" text-anchor="middle" font-family="Montserrat" font-size="7" fill="rgba(255,255,255,0.35)" letter-spacing="1">BUNKER</text>
+
+        <!-- 100 ACRES label -->
+        <text x="300" y="590" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" fill="rgba(201,168,76,0.4)" letter-spacing="3">100 ACRES · SACRED GEOMETRY · FAMILY SOVEREIGNTY</text>
+      </svg>
+    </div>
+
+    <p class="compound-affirmation reveal reveal-delay-2">
+      "Our compound is a living, breathing world — sovereign, regenerative, in harmony with the earth, and forever safe."
+    </p>
+  </section>
+
+  <!-- ─── REGENERATIVE LIVING ──────────────────────────── -->
+  <section class="regen-section">
+    <div class="regen-inner">
+      <div class="regen-header">
+        <p class="regen-eyebrow reveal">A Living Philosophy</p>
+        <h2 class="regen-title reveal reveal-delay-1">Regenerative Living —<br><em>One With the Earth</em></h2>
+        <div class="regen-divider reveal reveal-delay-2"></div>
+        <p class="regen-subtitle reveal reveal-delay-2">
+          The compound is not just a place to live — it is a way of being. Every choice, every structure, every relationship with the land is guided by one principle: that we are not owners of this earth, but stewards of it. We give back more than we take. We heal the soil as it heals us. We live alongside animals as fellow beings. We grow food as an act of love. We teach our children that they are nature — and nature is them.
+        </p>
+      </div>
+
+      <div class="regen-principles">
+
+        <div class="regen-principle reveal">
+          <span class="regen-principle-glyph">🌍</span>
+          <div class="regen-principle-name">Earth Stewardship</div>
+          <div class="regen-principle-desc">We tend the land with reverence — composting, cover cropping, and restoring the soil so it grows richer with every season.</div>
+        </div>
+
+        <div class="regen-principle reveal reveal-delay-1">
+          <span class="regen-principle-glyph">🐄</span>
+          <div class="regen-principle-name">Animal Kinship</div>
+          <div class="regen-principle-desc">Animals are not resources — they are companions, teachers, and co-inhabitants. We live with them, learn from them, and honour their presence.</div>
+        </div>
+
+        <div class="regen-principle reveal reveal-delay-2">
+          <span class="regen-principle-glyph">🌿</span>
+          <div class="regen-principle-name">Living Food Systems</div>
+          <div class="regen-principle-desc">Our farm, gardens, greenhouses, and ponds form a closed-loop ecosystem — producing clean, organic, love-grown food for every family on the land.</div>
+        </div>
+
+        <div class="regen-principle reveal reveal-delay-3">
+          <span class="regen-principle-glyph">💧</span>
+          <div class="regen-principle-name">Water & Energy Sovereignty</div>
+          <div class="regen-principle-desc">Rainwater harvesting, natural filtration, solar energy, and off-grid systems ensure we give back to the earth as much as we receive.</div>
+        </div>
+
+        <div class="regen-principle reveal reveal-delay-4">
+          <span class="regen-principle-glyph">🧬</span>
+          <div class="regen-principle-name">Regenerative Community</div>
+          <div class="regen-principle-desc">Ten families living in conscious interdependence — sharing resources, wisdom, and presence in a way that makes each person more whole.</div>
+        </div>
+
+      </div>
+
+      <div class="regen-manifesto reveal reveal-delay-2">
+        <p class="regen-manifesto-text">
+          "We do not live <strong>on</strong> the land — we live <strong>with</strong> it. The earth is not our backdrop. It is our partner, our teacher, our home. Every seed planted is a prayer. Every animal cared for is an act of love. Every meal grown here carries the energy of <strong>intention, gratitude, and deep belonging</strong>."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUOTE ──────────────────────────────────────────── -->
+  <section class="quote-section">
+    <blockquote class="reveal">
+      Abundance is not something we acquire. It is something we tune into — and then pour outward.
+    </blockquote>
+    <p class="quote-author reveal reveal-delay-1">A Guiding Truth</p>
+  </section>
+
+  <!-- ─── SECTION 3: GIVING ─────────────────────────────── -->
+  <section class="vision-section" id="giving">
+    <div class="section-layout">
+      <div class="section-image">
+        <img src="images/giving.jpg" alt="Supporting those in need" loading="lazy" />
+      </div>
+      <div class="section-content">
+        <span class="section-number reveal">03</span>
+        <p class="section-tag reveal reveal-delay-1">Generosity in Action</p>
+        <h2 class="section-title reveal reveal-delay-1">Supporting Those<br><em>Without Means</em></h2>
+        <div class="section-divider reveal reveal-delay-2"></div>
+        <p class="section-body reveal reveal-delay-2">
+          True wealth is measured by how freely it flows to those who need it most. Money in my hands becomes a bridge — lifting those without the means to support themselves, funding access to dignity, opportunity, and care. I give not from obligation, but from the deep joy of knowing that my abundance creates freedom for others.
+        </p>
+        <p class="section-affirmation reveal reveal-delay-3">
+          "My generosity is a gift to the world — and it returns to me multiplied."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPA SANCTUARY HERO ─────────────────────────────── -->
+  <section class="spa-hero" id="spa">
+    <div class="spa-hero-bg">
+      <img src="images/spa.jpg" alt="Day spa sanctuary" loading="lazy" />
+    </div>
+    <div class="spa-hero-overlay"></div>
+    <div class="spa-hero-content">
+      <p class="spa-eyebrow reveal">A Temple of Healing</p>
+      <h2 class="spa-title reveal reveal-delay-1">Our Day Spa<br><em>Sanctuary</em></h2>
+      <div class="spa-divider reveal reveal-delay-2"></div>
+      <p class="spa-subtitle reveal reveal-delay-2">
+        A sacred space where every sense is nourished — where the body is restored, the mind is stilled, and the soul remembers its wholeness. Every modality. Every sense. Every dimension of healing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── SPA MODALITIES ─────────────────────────────────── -->
+  <section class="spa-modalities">
+    <div class="spa-modalities-header">
+      <h2 class="reveal">The <em>Healing Modalities</em></h2>
+      <p class="reveal reveal-delay-1">Every pathway to restoration, under one roof</p>
+    </div>
+    <div class="modalities-grid">
+
+      <div class="modality-item reveal">
+        <span class="modality-icon">🫧</span>
+        <div class="modality-name">Hyperbaric Chamber</div>
+        <div class="modality-desc">Pressurized oxygen therapy that accelerates cellular repair, reduces inflammation, and floods the body with healing energy at the deepest level.</div>
+        <div class="modality-benefit">Cellular Regeneration · Anti-Aging · Recovery</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-1">
+        <span class="modality-icon">🧊</span>
+        <div class="modality-name">Cold Plunge</div>
+        <div class="modality-desc">An invigorating plunge into crystal-clear cold water — awakening the nervous system, igniting dopamine, and building resilience from the inside out.</div>
+        <div class="modality-benefit">Nervous System · Dopamine · Inflammation</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-2">
+        <span class="modality-icon">♨️</span>
+        <div class="modality-name">Hot Tub & Hydrotherapy</div>
+        <div class="modality-desc">Mineral-rich hot water therapy that melts tension from muscles, opens the heart, and invites deep relaxation and social connection.</div>
+        <div class="modality-benefit">Muscle Recovery · Relaxation · Connection</div>
+      </div>
+
+      <div class="modality-item reveal">
+        <span class="modality-icon">🔥</span>
+        <div class="modality-name">Sauna</div>
+        <div class="modality-desc">Traditional and infrared saunas for deep detoxification, cardiovascular conditioning, and the ancient ritual of heat as medicine.</div>
+        <div class="modality-benefit">Detox · Heart Health · Longevity</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-1">
+        <span class="modality-icon">🔴</span>
+        <div class="modality-name">Red Light Therapy</div>
+        <div class="modality-desc">Photobiomodulation panels that stimulate mitochondrial function, accelerate healing, enhance skin, and restore energy at the cellular level.</div>
+        <div class="modality-benefit">Mitochondria · Skin · Energy · Healing</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-2">
+        <span class="modality-icon">❄️</span>
+        <div class="modality-name">Cryotherapy</div>
+        <div class="modality-desc">Whole-body cryo chambers delivering an intense burst of cold that reduces inflammation, boosts metabolism, and triggers the body's natural healing cascade.</div>
+        <div class="modality-benefit">Inflammation · Metabolism · Mood</div>
+      </div>
+
+      <div class="modality-item reveal">
+        <span class="modality-icon">💆</span>
+        <div class="modality-name">Massage & Bodywork</div>
+        <div class="modality-desc">From deep tissue to lymphatic drainage, craniosacral to sound massage — hands that know how to listen to the body and release what no longer serves.</div>
+        <div class="modality-benefit">Release · Flow · Nervous System Reset</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-1">
+        <span class="modality-icon">🎵</span>
+        <div class="modality-name">Sound Healing</div>
+        <div class="modality-desc">Crystal singing bowls, gongs, and binaural frequencies that entrain brainwaves, dissolve energetic blockages, and carry the body into deep theta states.</div>
+        <div class="modality-benefit">Brainwave · Energy · Deep Restoration</div>
+      </div>
+
+      <div class="modality-item reveal reveal-delay-2">
+        <span class="modality-icon">💎</span>
+        <div class="modality-name">Crystal & Energy Healing</div>
+        <div class="modality-desc">Intentionally placed crystals, Reiki, and energy work that harmonize the body's field, clear stagnant energy, and restore vibrational alignment.</div>
+        <div class="modality-benefit">Energy Field · Alignment · Clarity</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SPA AMBIANCE ───────────────────────────────────── -->
+  <section class="spa-ambiance">
+    <div class="ambiance-content">
+      <div class="ambiance-text">
+        <p class="ambiance-eyebrow reveal">The Sensory Experience</p>
+        <h2 class="ambiance-title reveal reveal-delay-1">Where Every Sense<br><em>Is Held</em></h2>
+        <div class="ambiance-divider reveal reveal-delay-2"></div>
+        <p class="ambiance-body reveal reveal-delay-2">
+          The spa is not just a collection of treatments — it is a total sensory sanctuary. From the moment you enter, every element has been chosen to signal to your nervous system: <em>you are safe, you are held, you can let go.</em> Lighting that shifts with the time of day. Music that moves through you. Crystals that anchor the space in high vibration. Flowing water that reminds you of your own fluid nature. Scents that open memory and release the past.
+        </p>
+        <p class="ambiance-quote reveal reveal-delay-3">
+          "This is a place where the body remembers how to heal, and the soul remembers who it is."
+        </p>
+      </div>
+      <div class="ambiance-elements">
+        <div class="ambiance-element reveal">
+          <div class="ambiance-element-icon">💡</div>
+          <div class="ambiance-element-name">Biodynamic Lighting</div>
+          <div class="ambiance-element-desc">Circadian-tuned lighting that shifts from warm amber to cool blue, guiding the body through its natural rhythms.</div>
+        </div>
+        <div class="ambiance-element reveal reveal-delay-1">
+          <div class="ambiance-element-icon">🎶</div>
+          <div class="ambiance-element-name">Curated Soundscapes</div>
+          <div class="ambiance-element-desc">432Hz music, nature frequencies, and live crystal bowl sessions woven through every room.</div>
+        </div>
+        <div class="ambiance-element reveal reveal-delay-2">
+          <div class="ambiance-element-icon">💎</div>
+          <div class="ambiance-element-name">Crystal Architecture</div>
+          <div class="ambiance-element-desc">Amethyst walls, selenite columns, black tourmaline grids — the space itself is a healing instrument.</div>
+        </div>
+        <div class="ambiance-element reveal reveal-delay-3">
+          <div class="ambiance-element-icon">💧</div>
+          <div class="ambiance-element-name">Living Water Features</div>
+          <div class="ambiance-element-desc">Flowing streams, misting walls, and mineral pools that purify the air and soothe the nervous system.</div>
+        </div>
+        <div class="ambiance-element reveal">
+          <div class="ambiance-element-icon">🌸</div>
+          <div class="ambiance-element-name">Botanical Aromatherapy</div>
+          <div class="ambiance-element-desc">Custom blended essential oils diffused through the air — rose, frankincense, eucalyptus, and sacred resins.</div>
+        </div>
+        <div class="ambiance-element reveal reveal-delay-1">
+          <div class="ambiance-element-icon">🕯️</div>
+          <div class="ambiance-element-name">Sacred Ambiance</div>
+          <div class="ambiance-element-desc">Beeswax candles, organic textures, living plants, and intentional silence that invites the deepest rest.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: TRAVEL ─────────────────────────────── -->
+  <section class="vision-section" id="travel">
+    <div class="section-layout">
+      <div class="section-image">
+        <img src="images/travel.jpg" alt="Traveling the world with family" loading="lazy" />
+      </div>
+      <div class="section-content">
+        <span class="section-number reveal">04</span>
+        <p class="section-tag reveal reveal-delay-1">Adventure & Wonder</p>
+        <h2 class="section-title reveal reveal-delay-1">Exploring the World<br><em>Together</em></h2>
+        <div class="section-divider reveal reveal-delay-2"></div>
+        <p class="section-body reveal reveal-delay-2">
+          Life is meant to be experienced fully — in new landscapes, new cultures, and new moments of wonder. Money gives us the freedom to travel the world with those we love, to create memories that live in our hearts forever. Every journey deepens our connection to each other and to the magnificent tapestry of humanity.
+        </p>
+        <p class="section-affirmation reveal reveal-delay-3">
+          "We move through the world with ease, joy, and open hearts."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5: DREAMS ─────────────────────────────── -->
+  <section class="vision-section" id="dreams">
+    <div class="section-layout">
+      <div class="section-image">
+        <img src="images/dreams.webp" alt="Funding inspired dreams" loading="lazy" />
+      </div>
+      <div class="section-content">
+        <span class="section-number reveal">05</span>
+        <p class="section-tag reveal reveal-delay-1">Fueling Possibility</p>
+        <h2 class="section-title reveal reveal-delay-1">Backing the Dreams<br><em>of Inspired Souls</em></h2>
+        <div class="section-divider reveal reveal-delay-2"></div>
+        <p class="section-body reveal reveal-delay-2">
+          Some of the most powerful things I can do with money is to believe in someone else's vision before the world does. I am a patron of possibility — funding the dreams of people who inspire me, backing bold ideas, and becoming the wind beneath the wings of those who are here to change things.
+        </p>
+        <p class="section-affirmation reveal reveal-delay-3">
+          "I invest in people who inspire me, and together we change the world."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HEALTH SECTION ─────────────────────────────────── -->
+  <section class="health-hero" id="health">
+    <div class="health-hero-bg">
+      <img src="images/meditation.jpg" alt="Morning spiritual alignment and meditation" loading="lazy" />
+    </div>
+    <div class="health-hero-overlay"></div>
+    <div class="health-hero-content">
+      <span class="section-number reveal">06</span>
+      <p class="section-tag reveal reveal-delay-1">Body · Mind · Spirit</p>
+      <h2 class="section-title reveal reveal-delay-1">Living in<br><em>Radiant Health</em></h2>
+      <div class="section-divider reveal reveal-delay-2"></div>
+      <p class="section-body reveal reveal-delay-2">
+        Health is not a discipline — it is a devotion. Every meal is an act of love, prepared with care and intention by our personal chef. Every morning begins with spiritual alignment, guidance, and the wisdom of masters. Every movement is an expression of gratitude for this body. This is a life lived in full vitality — nourished, strong, centered, and awake.
+      </p>
+      <p class="section-affirmation reveal reveal-delay-3">
+        "I am fully alive — nourished in body, clear in mind, and aligned in spirit every single day."
+      </p>
+    </div>
+  </section>
+
+  <!-- Health Pillars -->
+  <section class="health-pillars">
+    <div class="pillars-row">
+
+      <div class="pillar-item">
+        <img src="images/chef.webp" alt="Personal chef preparing clean organic meals" loading="lazy" />
+        <div class="pillar-overlay">
+          <div class="pillar-icon">👨‍🍳</div>
+          <div class="pillar-name">Our Personal Chef</div>
+          <div class="pillar-desc">Clean, organic, love-filled meals prepared fresh for every sitting — food that nourishes the body and delights the soul at every meal.</div>
+        </div>
+      </div>
+
+      <div class="pillar-item">
+        <img src="images/family_meal.jpg" alt="Family eating together with joy" loading="lazy" />
+        <div class="pillar-overlay">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-name">Family Nourishment</div>
+          <div class="pillar-desc">Every meal is a sacred gathering — organic, vibrant, soul-filling food shared with those we love most, around a table full of laughter and presence.</div>
+        </div>
+      </div>
+
+      <div class="pillar-item">
+        <img src="images/movement.jpg" alt="Yoga and movement mastery" loading="lazy" />
+        <div class="pillar-overlay">
+          <div class="pillar-icon">🧘</div>
+          <div class="pillar-name">Mobility & Strength</div>
+          <div class="pillar-desc">Daily movement practice — yoga, strength training, and mobility work that keeps the body supple, powerful, and fully alive.</div>
+        </div>
+      </div>
+
+      <div class="pillar-item">
+        <img src="images/masters.jpg" alt="Meditation with spiritual masters" loading="lazy" />
+        <div class="pillar-overlay">
+          <div class="pillar-icon">🕯️</div>
+          <div class="pillar-name">Masters & Mentors</div>
+          <div class="pillar-desc">Daily and weekly access to the world's greatest spiritual teachers — guiding, deepening, and expanding the inner life with wisdom and presence.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Daily Rhythm Timeline -->
+  <section class="health-rhythm">
+    <div class="rhythm-header">
+      <h2 class="reveal">The <em>Sacred Daily Rhythm</em></h2>
+      <p class="reveal reveal-delay-1">A life structured around alignment, vitality, and mastery</p>
+    </div>
+    <div class="rhythm-timeline">
+
+      <div class="rhythm-item reveal">
+        <div class="rhythm-time">Dawn</div>
+        <div class="rhythm-line-col"><div class="rhythm-dot"></div><div class="rhythm-connector"></div></div>
+        <div class="rhythm-content">
+          <div class="rhythm-title">Spiritual Alignment & Morning Guidance</div>
+          <div class="rhythm-desc">Each day begins in stillness — receiving insights, guidance, and spiritual direction to act on. Meditation, prayer, journaling, and communion with the divine set the tone for everything that follows.</div>
+        </div>
+      </div>
+
+      <div class="rhythm-item reveal reveal-delay-1">
+        <div class="rhythm-time">Morning</div>
+        <div class="rhythm-line-col"><div class="rhythm-dot"></div><div class="rhythm-connector"></div></div>
+        <div class="rhythm-content">
+          <div class="rhythm-title">Movement & Body Practice</div>
+          <div class="rhythm-desc">Mobility flows, strength training, yoga, or breathwork — a dedicated practice that builds a body that is powerful, flexible, and full of energy for the day ahead.</div>
+        </div>
+      </div>
+
+      <div class="rhythm-item reveal reveal-delay-2">
+        <div class="rhythm-time">Midday</div>
+        <div class="rhythm-line-col"><div class="rhythm-dot"></div><div class="rhythm-connector"></div></div>
+        <div class="rhythm-content">
+          <div class="rhythm-title">Clean Nourishment with Family</div>
+          <div class="rhythm-desc">A lovingly prepared meal from our personal chef — organic, vibrant, and soul-filling. Food as medicine, food as love, food as a daily act of devotion to our wellbeing.</div>
+        </div>
+      </div>
+
+      <div class="rhythm-item reveal reveal-delay-3">
+        <div class="rhythm-time">Weekly</div>
+        <div class="rhythm-line-col"><div class="rhythm-dot"></div><div class="rhythm-connector"></div></div>
+        <div class="rhythm-content">
+          <div class="rhythm-title">Inner Work with World-Class Masters</div>
+          <div class="rhythm-desc">Regular sessions with spiritual teachers, healers, and guides from around the world — deepening the inner life, clearing what no longer serves, and expanding into ever-greater alignment.</div>
+        </div>
+      </div>
+
+      <div class="rhythm-item reveal reveal-delay-4">
+        <div class="rhythm-time">Always</div>
+        <div class="rhythm-line-col"><div class="rhythm-dot"></div><div class="rhythm-connector"></div></div>
+        <div class="rhythm-content">
+          <div class="rhythm-title">Aspiration Toward Mastery</div>
+          <div class="rhythm-desc">Health is not a destination — it is a living practice. We are always reaching higher, going deeper, and growing into the fullest expression of vitality, presence, and wholeness.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SOCIAL SECTION ────────────────────────────────── -->
+  <section class="social-hero" id="social">
+    <div class="social-hero-bg">
+      <img src="images/campfire.jpg" alt="Soul tribe gathering around fire" loading="lazy" />
+    </div>
+    <div class="social-hero-overlay"></div>
+    <div class="social-hero-content">
+      <p class="social-eyebrow reveal">Truth Seekers · Creators · Builders</p>
+      <h2 class="social-title reveal reveal-delay-1">Our <em>Soul Tribe</em></h2>
+      <div class="social-divider reveal reveal-delay-2"></div>
+      <p class="social-subtitle reveal reveal-delay-2">
+        Surrounded by like-minded truth seekers, entrepreneurs, and creators with deep spiritual alignment — experiencing the world together, growing in unity with God, ourselves, and each other.
+      </p>
+    </div>
+  </section>
+
+  <!-- Social Experiences Grid -->
+  <section class="social-experiences">
+    <div class="social-exp-header">
+      <h2 class="reveal">How We <em>Experience Life Together</em></h2>
+      <p class="reveal reveal-delay-1">Rich experiences that fill the soul and grow our unity</p>
+    </div>
+    <div class="social-grid">
+
+      <div class="social-card tall">
+        <img src="images/community.jpg" alt="Entrepreneurs connecting" loading="lazy" />
+        <div class="social-card-overlay">
+          <div class="social-card-tag">Our Circle</div>
+          <div class="social-card-title">Like-Minded Truth Seekers</div>
+          <div class="social-card-desc">Entrepreneurs, creators, and spiritually aligned souls who are building something real — gathered around shared values of truth, growth, and authentic connection.</div>
+        </div>
+      </div>
+
+      <div class="social-card">
+        <img src="images/couple_travel.webp" alt="Leah and I traveling" loading="lazy" />
+        <div class="social-card-overlay">
+          <div class="social-card-tag">With Leah</div>
+          <div class="social-card-title">Exploring the World Together</div>
+          <div class="social-card-desc">Leah and I — discovering new places, deepening our bond, and creating memories that live forever in our hearts.</div>
+        </div>
+      </div>
+
+      <div class="social-card">
+        <img src="images/campfire.jpg" alt="Soul tribe around fire" loading="lazy" />
+        <div class="social-card-overlay">
+          <div class="social-card-tag">Soul Experiences</div>
+          <div class="social-card-title">Rich Life Trips & Events</div>
+          <div class="social-card-desc">Retreats, gatherings, and experiences that add value to the world, deepen our unity with God, and grow our connection with those we love.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Mastery Declaration -->
+  <section class="mastery-section">
+    <div class="mastery-content">
+      <div class="mastery-text ambiance-text">
+        <p class="ambiance-eyebrow reveal">The Aspiration</p>
+        <h2 class="ambiance-title reveal reveal-delay-1">Always in Pursuit<br><em>of Mastery</em></h2>
+        <div class="ambiance-divider reveal reveal-delay-2"></div>
+        <p class="ambiance-body reveal reveal-delay-2">
+          In every area of life — health, spirit, relationships, creativity, business — we are always reaching. Not from a place of lack, but from the deep joy of becoming. Mastery is not a finish line. It is a way of moving through the world: with intention, with curiosity, and with the humility to always be a student.
+          <br><br>
+          Money is the means. These visions are the ends. Every dollar that flows to us is in service of this life — fully lived, deeply felt, and shared with those we love.
+        </p>
+        <p class="ambiance-quote reveal reveal-delay-3">
+          "Money is the means. This life — in all its richness, depth, and beauty — is the vision it serves."
+        </p>
+      </div>
+      <div class="mastery-pillars reveal reveal-delay-2">
+        <div class="mastery-pillar">
+          <div class="mastery-pillar-icon">🌱</div>
+          <div class="mastery-pillar-text">
+            <div class="mastery-pillar-name">Health Mastery</div>
+            <div class="mastery-pillar-desc">Clean food, strong body, clear mind, open heart — living as the fullest physical expression of who I am.</div>
+          </div>
+        </div>
+        <div class="mastery-pillar">
+          <div class="mastery-pillar-icon">🔥</div>
+          <div class="mastery-pillar-text">
+            <div class="mastery-pillar-name">Spiritual Mastery</div>
+            <div class="mastery-pillar-desc">Daily alignment, inner work, and communion with the divine — always deepening, always expanding.</div>
+          </div>
+        </div>
+        <div class="mastery-pillar">
+          <div class="mastery-pillar-icon">💞</div>
+          <div class="mastery-pillar-text">
+            <div class="mastery-pillar-name">Relationship Mastery</div>
+            <div class="mastery-pillar-desc">Deep, authentic bonds with Leah, our children, our tribe — relationships that grow richer with every year.</div>
+          </div>
+        </div>
+        <div class="mastery-pillar">
+          <div class="mastery-pillar-icon">🌍</div>
+          <div class="mastery-pillar-text">
+            <div class="mastery-pillar-name">Impact Mastery</div>
+            <div class="mastery-pillar-desc">Influence, generosity, and legacy — using every gift and resource to leave the world more awake than we found it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MOSAIC: WORD INTENTIONS ───────────────────────── -->
+  <section class="mosaic-section" id="intentions">
+    <div class="mosaic-header">
+      <h2 class="reveal">The <em>Words</em> I Live By</h2>
+      <p class="reveal reveal-delay-1">Every intention, distilled to its essence</p>
+    </div>
+    <div class="mosaic-grid">
+      <div class="mosaic-item reveal">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #1a1410, #2a1f0e); color: #c9a84c; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Impact</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-1">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #0e1a10, #142010); color: #7db87d; font-style: italic;">"I create ripples that become waves."</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-2">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #0e1a10, #142010); color: #7db87d; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Regeneration</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-3">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #0e1218, #101a25); color: #7dadb8; font-style: italic;">"100 acres of sovereign family land."</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-4">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #1a1410, #2a1f0e); color: #c9a84c; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Healing</div>
+      </div>
+      <div class="mosaic-item reveal">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #0a1212, #0e1818); color: #4ecdc4; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Sanctuary</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-1">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #18100e, #251510); color: #b87d7d; font-style: italic;">"Generosity is my greatest strength."</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-2">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #1a1410, #2a1f0e); color: #c9a84c; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Adventure</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-3">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #0e1218, #101a25); color: #7dadb8; font-style: italic;">"We explore the world with open hearts."</div>
+      </div>
+      <div class="mosaic-item reveal reveal-delay-4">
+        <div class="mosaic-item-bg" style="background: linear-gradient(135deg, #1a1410, #2a1f0e); color: #c9a84c; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Legacy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLOSING MANIFESTO ─────────────────────────────── -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-content">
+      <p class="manifesto-eyebrow reveal">My Declaration</p>
+      <h2 class="manifesto-title reveal reveal-delay-1">
+        Money flows to me<br><em>freely and abundantly</em>
+      </h2>
+      <div class="manifesto-divider reveal reveal-delay-2"></div>
+      <p class="manifesto-text reveal reveal-delay-2">
+        Because I use it with wisdom, love, and purpose. I am a steward of abundance. I nourish my family with clean food and deep presence. I build a compound that is sovereign and sacred. I heal in a sanctuary that restores every dimension of my being. I surround myself with truth seekers and grow together. I give freely, travel boldly, and fund the dreams of those who inspire me. My wealth is a reflection of the value I bring to the world — and it multiplies as I share it.
+      </p>
+      <div class="manifesto-words reveal reveal-delay-3">
+        <span class="manifesto-word">Awakening</span>
+        <span class="manifesto-word">Compound</span>
+        <span class="manifesto-word">Regeneration</span>
+        <span class="manifesto-word">Sanctuary</span>
+        <span class="manifesto-word">Healing</span>
+        <span class="manifesto-word">Nourishment</span>
+        <span class="manifesto-word">Mastery</span>
+        <span class="manifesto-word">Soul Tribe</span>
+        <span class="manifesto-word">Generosity</span>
+        <span class="manifesto-word">Adventure</span>
+        <span class="manifesto-word">Dreams</span>
+        <span class="manifesto-word">Family</span>
+        <span class="manifesto-word">Impact</span>
+        <span class="manifesto-word">Legacy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <p>My Vision &nbsp;·&nbsp; My Intention &nbsp;·&nbsp; My Life</p>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────── -->
+  <script>
+    // Particle generator
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 1;
+      p.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 12 + 8}s;
+        animation-delay: ${Math.random() * 10}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
